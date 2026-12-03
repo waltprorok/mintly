@@ -17,7 +17,7 @@
     };
 @endphp
 
-<div class="min-w-36 space-y-1">
+<div class="min-w-70 space-y-1">
     <div class="flex justify-between text-xs">
         <span>{{ number_format($percentage, 0) }}%</span>
         <span>
