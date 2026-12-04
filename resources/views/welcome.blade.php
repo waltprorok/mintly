@@ -105,6 +105,7 @@
                     </ul>
                 </li>
                 <li class="nav-item"><a class="nav-link" href="#view-app">View App</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('loan-calculator') }}">Loan Calculator<span class="badge rounded-pill bg-success ms-1">FREE</span></a></li>
                 <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
             </ul>
 
@@ -386,12 +387,28 @@
             </div>
 
             <div class="col-md-6 col-lg-4 d-flex">
-                <div class="card p-4 shadow-sm border-0 w-100">
-                    <div class="fw-bold mb-2">Loan Calculator</div>
+                <div class="card p-4 shadow-sm border-0 w-100 position-relative">
+
+                    <div class="fw-bold mb-2">
+                        <a href="{{ route('loan-calculator') }}"
+                           class="stretched-link text-decoration-none text-reset">
+                            Loan Calculator
+                        </a>
+
+                        <span class="badge rounded-pill bg-success ms-1">
+                FREE
+            </span>
+                    </div>
+
                     <div class="text-secondary">
                         Estimate your monthly payments and total loan cost based on interest rate and term.
                         Add extra payments to see how much time and interest you can save by paying down your loan faster.
                     </div>
+
+                    <div class="text-success fw-semibold mt-3">
+                        Try the Loan Calculator &rarr;
+                    </div>
+
                 </div>
             </div>
 

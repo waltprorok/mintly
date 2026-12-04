@@ -42,16 +42,12 @@
                 </div>
 
                 <div class="col-lg-6">
-
                     <img src="{{ asset('images/budget-tracker.png') }}"
                          class="img-fluid rounded-4 shadow"
                          alt="Mintly Budget Tracker showing monthly category budgets, allocated spending, paid expenses, remaining balances, and progress bars"
                          width="1020">
-
                 </div>
-
             </div>
-
         </div>
     </section>
 

@@ -43,3 +43,4 @@ Route::view('/expense-tracker', 'marketing.expense-tracker')->name('marketing.ex
 Route::view('/budget-tracker', 'marketing.budget-tracker')->name('marketing.budget-tracker');
 Route::view('/cash-flow-planner', 'marketing.cash-flow-planner')->name('marketing.cash-flow-planner');
 Route::view('/csv-import', 'marketing.csv-import')->name('marketing.csv-import');
+Route::view('/loan-calculator', 'marketing.loan-calculator')->name('loan-calculator');

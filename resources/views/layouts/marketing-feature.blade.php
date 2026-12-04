@@ -78,18 +78,9 @@
                         <li><a class="dropdown-item" href="{{ route('marketing.csv-import') }}">CSV Transaction Import</a></li>
                     </ul>
                 </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ url('/#view-app') }}">
-                        View App
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ url('/#pricing') }}">
-                        Pricing
-                    </a>
-                </li>
+                <li class="nav-item"><a class="nav-link" href="{{ url('/#view-app') }}">View App</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('loan-calculator') }}">Loan Calculator<span class="badge rounded-pill bg-success ms-1">FREE</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url('/#pricing') }}">Pricing</a></li>
             </ul>
 
             <div class="d-flex gap-2">
@@ -189,6 +180,7 @@
                                     CSV Import
                                 </a>
                             </li>
+                            <li class="nav-item"><a class="nav-link" href="{{ route('loan-calculator') }}">Loan Calculator<span class="badge rounded-pill bg-success ms-1">FREE</span></a>
                         </ul>
                     </div>
 

@@ -61,6 +61,11 @@
                                     View App
                                 </a>
                             </li>
+                            <li class="mb-2"><a class="nav-link" href="{{ route('loan-calculator') }}">
+                                    Loan Calculator
+                                    <span class="badge rounded-pill bg-success ms-1">FREE</span>
+                                </a>
+                            </li>
                             <li class="mb-2">
                                 <a href="/#pricing" class="text-secondary text-decoration-none d-flex align-items-center gap-2">
                                     Pricing
