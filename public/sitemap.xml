@@ -28,5 +28,13 @@
     <url>
         <loc>https://mintlybudget.com/loan-calculator</loc>
     </url>
+    <!-- Terms of Service -->
+    <url>
+        <loc>https://mintlybudget.com/terms</loc>
+    </url>
+    <!-- Privacy Policy -->
+    <url>
+        <loc>https://mintlybudget.com/privacy</loc>
+    </url>
 
 </urlset>
