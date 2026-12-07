@@ -74,7 +74,7 @@
 
                 <div class="mb-3 flex justify-between">
                     <div class="text-gray-500 dark:text-slate-50">
-                        Total Paid
+                        <strong>Total Paid</strong>
                     </div>
 
                     <div class="text-base font-semibold tracking-[0.3px] dark:text-slate-50">
