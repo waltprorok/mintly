@@ -20,9 +20,9 @@ use Illuminate\Database\Eloquent\Builder;
 
 class CategoryResource extends Resource
 {
+    protected static ?int $navigationSort = 4;
     protected static ?string $model = Category::class;
     protected static string|null|\BackedEnum $navigationIcon = 'heroicon-o-tag';
-    protected static ?int $navigationSort = 4;
 
     public static function getEloquentQuery(): Builder
     {

@@ -35,9 +35,9 @@ use Illuminate\Support\HtmlString;
 
 class TransactionResource extends Resource
 {
+    protected static ?int $navigationSort = 2;
     protected static ?string $model = Transaction::class;
     protected static string|null|\BackedEnum $navigationIcon = 'heroicon-o-banknotes';
-    protected static ?int $navigationSort = 2;
 
     public static function getEloquentQuery(): Builder
     {
