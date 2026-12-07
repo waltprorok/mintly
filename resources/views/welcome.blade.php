@@ -111,9 +111,9 @@
 
             <div class="d-flex gap-2">
                 @auth
-                    <a href="{{ url('/dashboard') }}" class="btn btn-outline-primary">Open App</a>
+                    <a href="{{ url('/dashboard') }}" class="btn btn-sm btn-outline-primary">Open App</a>
 
-                    <a class="btn btn-primary"
+                    <a class="btn btn-sm btn-primary"
                        href="{{ route('logout') }}"
                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                         Logout
