@@ -33,7 +33,6 @@ class MonthlyBudget extends Page implements HasTable
     protected static ?string $slug = 'budget';
     protected static bool $shouldRegisterNavigation = true;
     protected static ?string $navigationLabel = 'Budget Planner';
-
     protected static ?string $title = 'Budget Planner';
 
     public array $filters = [];

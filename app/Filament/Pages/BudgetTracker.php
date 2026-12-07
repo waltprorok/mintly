@@ -31,14 +31,10 @@ class BudgetTracker extends Page implements HasTable
 {
     use InteractsWithTable;
 
-    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-chart-bar';
-
-    protected static ?string $navigationLabel = 'Budget Tracker';
-
-    protected static ?string $title = 'Budget Tracker';
-
     protected static ?int $navigationSort = 2;
-
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-chart-bar';
+    protected static ?string $navigationLabel = 'Budget Tracker';
+    protected static ?string $title = 'Budget Tracker';
     protected string $view = 'filament.pages.budget-tracker';
 
     public string $selectedMonth = '';

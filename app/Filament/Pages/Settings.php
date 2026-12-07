@@ -11,14 +11,11 @@ use Illuminate\Support\Facades\Hash;
 
 class Settings extends Page
 {
+    protected static ?int $navigationSort = 90;
     protected static string|null|\BackedEnum $navigationIcon = 'heroicon-o-cog-6-tooth';
-
     protected static string|null|\UnitEnum $navigationGroup = 'Settings';
-
     protected static ?string $navigationLabel = 'Account';
     protected static ?string $title = 'Settings';
-    protected static ?int $navigationSort = 90;
-
     protected string $view = 'filament.pages.settings';
 
     public function deleteAccountAction(): Action

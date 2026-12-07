@@ -17,11 +17,11 @@ class LoanCalculator extends Page implements HasForms
 {
     use InteractsWithForms;
 
+    protected static ?int $navigationSort = 7;
     protected static string|null|\BackedEnum $navigationIcon = 'heroicon-o-calculator';
     protected static ?string $navigationLabel = 'Loan Calculator';
     protected static ?string $title = 'Loan Calculator';
     protected string $view = 'filament.pages.loan-calculator';
-    protected static ?int $navigationSort = 7;
 
     public ?array $data = [];
 

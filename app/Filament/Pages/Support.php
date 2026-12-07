@@ -12,14 +12,11 @@ class Support extends Page implements Forms\Contracts\HasForms
 {
     use Forms\Concerns\InteractsWithForms;
 
+    protected static ?int $navigationSort = 91;
     protected static string|null|\BackedEnum $navigationIcon = 'heroicon-o-envelope';
-
     protected static string|null|\UnitEnum $navigationGroup = 'Settings';
-
     protected static ?string $navigationLabel = 'Support';
     protected static ?string $title = 'Support';
-    protected static ?int $navigationSort = 91;
-
     protected string $view = 'filament.pages.support';
 
     public ?array $data = [];

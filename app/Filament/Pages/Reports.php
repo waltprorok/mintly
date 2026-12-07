@@ -15,14 +15,10 @@ use Filament\Pages\Page;
 
 class Reports extends Page
 {
-    protected static string|null|\BackedEnum $navigationIcon = 'heroicon-o-chart-bar';
-
-    protected static ?string $navigationLabel = 'Reports';
-
-    protected static ?string $title = 'Reports';
-
     protected static ?int $navigationSort = 4;
-
+    protected static string|null|\BackedEnum $navigationIcon = 'heroicon-o-chart-pie';
+    protected static ?string $navigationLabel = 'Reports';
+    protected static ?string $title = 'Reports';
     protected string $view = 'filament.pages.reports';
 
     protected function getHeaderWidgets(): array
