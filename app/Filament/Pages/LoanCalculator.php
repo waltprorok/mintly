@@ -8,7 +8,10 @@ use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Actions;
+use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 
 class LoanCalculator extends Page implements HasForms
 {
@@ -24,7 +27,8 @@ class LoanCalculator extends Page implements HasForms
 
     public $loan_amount;
     public $interest_rate;
-    public $years;
+    public $loan_term;
+    public string $loan_term_type = 'years';
 
     public $monthly_payment = 0;
     public $total_interest = 0;
@@ -53,26 +57,80 @@ class LoanCalculator extends Page implements HasForms
                         ->label('Loan Amount')
                         ->numeric()
                         ->prefix('$')
+                        ->minValue(1)
+                        ->maxValue(100000000)
+                        ->step(0.01)
                         ->required(),
 
                     Forms\Components\TextInput::make('interest_rate')
                         ->label('Interest Rate (%)')
                         ->numeric()
                         ->suffix('%')
+                        ->minValue(0)
+                        ->maxValue(100)
+                        ->step(0.01)
                         ->required(),
 
-                    Forms\Components\TextInput::make('years')
-                        ->label('Years')
-                        ->numeric()
-                        ->suffix('yrs')
-                        ->required(),
+                    Grid::make(3)
+                        ->schema([
+                            Forms\Components\TextInput::make('loan_term')
+                                ->label('Loan Term')
+                                ->numeric()
+                                ->required()
+                                ->minValue(fn (Get $get) =>
+                                $get('loan_term_type') === 'years' ? 1 / 12 : 1
+                                )
+                                ->maxValue(fn (Get $get) =>
+                                $get('loan_term_type') === 'years' ? 50 : 600
+                                )
+                                ->step(fn (Get $get) =>
+                                $get('loan_term_type') === 'years' ? 'any' : 1
+                                )
+                                ->columnSpan(2),
+
+                            Forms\Components\Select::make('loan_term_type')
+                                ->label('Term Type')
+                                ->options([
+                                    'years' => 'Years',
+                                    'months' => 'Months',
+                                ])
+                                ->default('years')
+                                ->selectablePlaceholder(false)
+                                ->native()
+                                ->required()
+                                ->live()
+                                ->afterStateUpdated(function (
+                                    Get $get,
+                                    Set $set,
+                                    ?string $state,
+                                    ?string $old
+                                ): void {
+                                    $term = $get('loan_term');
+
+                                    if (! is_numeric($term) || $state === $old) {
+                                        return;
+                                    }
+
+                                    if ($old === 'years' && $state === 'months') {
+                                        $set('loan_term', round((float) $term * 12));
+                                    }
+
+                                    if ($old === 'months' && $state === 'years') {
+                                        $set('loan_term', round((float) $term / 12, 10));
+                                    }
+                                })
+                                ->columnSpan(1),
+                        ]),
 
                     Forms\Components\TextInput::make('extra_payment')
                         ->label('Extra Towards Principal')
                         ->numeric()
                         ->prefix('$')
+                        ->minValue(0)
+                        ->maxValue(100000000)
+                        ->step(0.01)
                         ->default(0)
-                        ->helperText('Optional: pay extra toward principals each month'),
+                        ->helperText('Optional: pay extra toward principal each month'),
 
                     Actions::make([
                         Action::make('calculate')
@@ -94,25 +152,35 @@ class LoanCalculator extends Page implements HasForms
 
     public function calculate(): void
     {
+        // Validate Filament form inputs
+        $this->form->getState();
+
         $balance = (float) $this->loan_amount;
         $rate = (float) $this->interest_rate;
-        $years = (float) $this->years;
+        $term = (float) $this->loan_term;
         $extra = (float) ($this->extra_payment ?? 0);
 
+        $months = $this->loan_term_type === 'years'
+            ? (int) round($term * 12)
+            : (int) round($term);
 
-        if ($balance <= 0 || $years <= 0) {
+        if (
+            $balance <= 0 ||
+            $months <= 0 ||
+            $months > 600 ||
+            $rate < 0 ||
+            $extra < 0
+        ) {
             return;
         }
 
         $monthlyRate = ($rate / 100) / 12;
-        $months = $years * 12;
 
         // Base monthly payment
         if ($monthlyRate == 0) {
             $monthly = $balance / $months;
         } else {
-            $monthly = $balance * ($monthlyRate * pow(1 + $monthlyRate, $months))
-                / (pow(1 + $monthlyRate, $months) - 1);
+            $monthly = $balance * $monthlyRate / (1 - pow(1 + $monthlyRate, -$months));
         }
 
         // =========================
@@ -122,15 +190,16 @@ class LoanCalculator extends Page implements HasForms
         $normalInterest = 0;
         $normalMonths = 0;
 
-        while ($normalBalance > 0 && $normalMonths < 1000) {
+        while ($normalBalance > 0.000001 && $normalMonths < $months) {
+
             $interest = $normalBalance * $monthlyRate;
             $principal = $monthly - $interest;
 
-            if ($principal <= 0) break;
-
-            if ($principal > $normalBalance) {
-                $principal = $normalBalance;
+            if ($principal <= 0) {
+                break;
             }
+
+            $principal = min($principal, $normalBalance);
 
             $normalBalance -= $principal;
             $normalInterest += $interest;
@@ -140,21 +209,20 @@ class LoanCalculator extends Page implements HasForms
         // =========================
         // SCENARIO 2: EXTRA PAYMENT
         // =========================
-        $balance = (float) $this->loan_amount; // reset properly
-
         $totalInterest = 0;
         $totalPaid = 0;
         $actualMonths = 0;
 
-        while ($balance > 0 && $actualMonths < 1000) {
+        while ($balance > 0.000001 && $actualMonths < $months) {
+
             $interest = $balance * $monthlyRate;
             $principal = $monthly - $interest + $extra;
 
-            if ($principal <= 0) break;
-
-            if ($principal > $balance) {
-                $principal = $balance;
+            if ($principal <= 0) {
+                break;
             }
+
+            $principal = min($principal, $balance);
 
             $balance -= $principal;
             $totalInterest += $interest;
@@ -183,12 +251,13 @@ class LoanCalculator extends Page implements HasForms
         // Reset inputs
         $this->loan_amount = null;
         $this->interest_rate = null;
-        $this->years = null;
+        $this->loan_term = null;
+        $this->loan_term_type = 'years';
+        $this->extra_payment = 0;
 
         // Reset results
         $this->monthly_payment = 0;
         $this->total_interest = 0;
-        $this->extra_payment = 0;
         $this->total_paid = 0;
         $this->months_saved = 0;
         $this->interest_saved = 0;
@@ -196,7 +265,7 @@ class LoanCalculator extends Page implements HasForms
         $this->total_monthly_payment = 0;
         $this->total_interest_without_extra = 0;
 
-        // Reset form state (important for Filament)
+        // Reset form state
         $this->form->fill();
     }
 }
