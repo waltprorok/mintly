@@ -7,13 +7,22 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    <!-- SEO -->
+    <title>@yield('title', config('app.name')) | Mintly Budget</title>
+
+    @hasSection('description')
+        <meta name="description" content="@yield('description')">
+    @endif
+
+    @hasSection('canonical')
+        <link rel="canonical" href="@yield('canonical')">
+    @endif
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
 
-    <!--Favicon-->
+    <!-- Favicon -->
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
 
     <!-- Scripts -->

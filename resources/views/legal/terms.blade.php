@@ -1,5 +1,9 @@
 @extends('layouts.app')
+
 @section('title', 'Terms of Service')
+@section('description', 'Review the terms and conditions for using Mintly Budget and its financial planning tools.')
+@section('canonical', 'https://mintlybudget.com/terms')
+
 @section('content')
 
     <div class="container py-5">

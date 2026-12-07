@@ -58,7 +58,7 @@ class UpcomingBills extends TableWidget
                         : 'normal'
                     )
                     ->label('Merchant')
-                    ->limit(16)
+                    ->limit(24)
                     ->tooltip(fn($state) => $state)
                     ->description(fn ($record) => $record->nickname),
 

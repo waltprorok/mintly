@@ -1,5 +1,9 @@
 @extends('layouts.app')
+
 @section('title', 'Privacy Policy')
+@section('description', 'Learn how Mintly Budget collects, uses, and protects your personal information when you use our budgeting and financial planning tools.')
+@section('canonical', 'https://mintlybudget.com/privacy')
+
 @section('content')
 
     <div class="container py-5">
