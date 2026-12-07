@@ -1,5 +1,5 @@
 @extends('layouts.marketing-feature')
-@section('title', 'Free Monthly Budget Planner')
+@section('title', 'Monthly Budget Planner')
 @section('description', 'Create a monthly budget, track income and expenses, manage recurring bills, and plan ahead with Mintly Budget.')
 @section('canonical', 'https://mintlybudget.com/monthly-budget-planner')
 @section('content')
@@ -16,7 +16,7 @@
                 </span>
 
                     <h1 class="display-5 fw-bold mb-4">
-                        Free Monthly Budget Planner
+                        Monthly Budget Planner
                     </h1>
 
                     <p class="lead text-secondary">
@@ -39,31 +39,24 @@
                 </div>
 
                 <div class="col-lg-6">
-
                     <img src="{{ asset('images/2-budget-planner.png') }}"
                          class="img-fluid rounded-4 shadow"
                          alt="Mintly monthly budget planner showing income and expenses"
                          width="1020">
-
                 </div>
-
             </div>
-
         </div>
     </section>
 
     <section class="py-5">
         <div class="container">
-
             <h2 class="fw-bold mb-4">
                 How Mintly Helps You Plan Your Monthly Budget
             </h2>
 
             <div class="row g-4">
-
                 <div class="col-md-4">
                     <div class="card h-100 border-0 shadow-sm p-4">
-
                         <h3 class="h5 fw-bold">Track Income</h3>
 
                         <p class="text-secondary mb-0">
@@ -76,7 +69,6 @@
 
                 <div class="col-md-4">
                     <div class="card h-100 border-0 shadow-sm p-4">
-
                         <h3 class="h5 fw-bold">Manage Expenses</h3>
 
                         <p class="text-secondary mb-0">
@@ -89,7 +81,6 @@
 
                 <div class="col-md-4">
                     <div class="card h-100 border-0 shadow-sm p-4">
-
                         <h3 class="h5 fw-bold">Prepare Next Month</h3>
 
                         <p class="text-secondary mb-0">
@@ -99,9 +90,7 @@
 
                     </div>
                 </div>
-
             </div>
-
         </div>
     </section>
 
