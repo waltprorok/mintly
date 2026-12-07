@@ -15,7 +15,7 @@ use Filament\Pages\Page;
 
 class Reports extends Page
 {
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 3;
     protected static string|null|\BackedEnum $navigationIcon = 'heroicon-o-chart-pie';
     protected static ?string $navigationLabel = 'Reports';
     protected static ?string $title = 'Reports';
