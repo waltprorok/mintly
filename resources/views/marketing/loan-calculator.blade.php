@@ -91,8 +91,7 @@
                             </div>
                             {{-- Loan Term --}}
                             <div class="mb-4">
-                                <label for="loanYears"
-                                       class="form-label fw-semibold">
+                                <label for="loanTerm" class="form-label fw-semibold">
                                     Loan Term
                                 </label>
 
@@ -100,14 +99,20 @@
 
                                     <input type="number"
                                            class="form-control form-control-lg"
-                                           id="loanYears"
-                                           value="3"
+                                           id="loanTerm"
+                                           value="5"
                                            min="1"
                                            max="50"
                                            step="1"
                                            required>
 
-                                    <span class="input-group-text">Years</span>
+                                    <select id="loanTermType"
+                                            class="form-select"
+                                            style="max-width: 120px;"
+                                            aria-label="Loan term unit">
+                                        <option value="years" selected>Years</option>
+                                        <option value="months">Months</option>
+                                    </select>
                                 </div>
                             </div>
                             {{-- Extra Payment --}}

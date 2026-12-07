@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const form = document.getElementById('loanCalculator');
 
-    if (!form) {
+    if (! form) {
         return;
     }
 
@@ -38,14 +38,12 @@ document.addEventListener('DOMContentLoaded', () => {
         monthlyPayment,
         maxMonths
     ) => {
-
         let balance = principal;
         let totalInterest = 0;
         let totalPaid = 0;
         let months = 0;
 
         while (balance > 0.000001 && months < maxMonths) {
-
             const interest = balance * monthlyRate;
 
             const payment = Math.min(
@@ -69,11 +67,45 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     };
 
+    document.getElementById('loanTermType').value = 'years';
+
+    const term = document.getElementById('loanTerm');
+
+    term.min = '0.08333333333333333';
+    term.max = '50';
+    term.step = 'any';
+
+    const loanTerm = document.getElementById('loanTerm');
+    const loanTermType = document.getElementById('loanTermType');
+
+    loanTermType.addEventListener('change', () => {
+        const value = loanTerm.valueAsNumber;
+
+        if (loanTermType.value === 'months') {
+
+            loanTerm.min = '1';
+            loanTerm.max = '600';
+            loanTerm.step = '1';
+
+            if (Number.isFinite(value)) {
+                loanTerm.value = Math.round(value * 12);
+            }
+        } else {
+
+            loanTerm.min = '0.08333333333333333';
+            loanTerm.max = '50';
+            loanTerm.step = 'any';
+
+            if (Number.isFinite(value)) {
+                loanTerm.value = Number((value / 12).toFixed(10));
+            }
+        }
+    });
+
     /**
      * Format the repayment period.
      */
     const formatPayoffTime = (totalMonths) => {
-
         const years = Math.floor(totalMonths / 12);
         const months = totalMonths % 12;
 
@@ -95,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
      */
     const calculate = () => {
 
-        if (!form.reportValidity()) {
+        if (! form.reportValidity()) {
             return;
         }
 
@@ -107,16 +139,21 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('interestRate').value
         );
 
-        const years = Number(
-            document.getElementById('loanYears').value
+        const loanTerm = Number(
+            document.getElementById('loanTerm').value
         );
+
+        const loanTermType = document.getElementById('loanTermType').value;
+
+        const totalMonths = loanTermType === 'years'
+            ? Math.round(loanTerm * 12)
+            : loanTerm;
 
         const extraPayment = Number(
             document.getElementById('extraPayment').value || 0
         );
 
         const monthlyRate = annualRate / 100 / 12;
-        const totalMonths = years * 12;
 
         const monthlyPayment = calculateMonthlyPayment(
             principal,
