@@ -32,8 +32,8 @@ class MonthlyBudget extends Page implements HasTable
     protected static string|null|\BackedEnum $navigationIcon = 'heroicon-o-table-cells';
     protected static ?string $slug = 'budget';
     protected static bool $shouldRegisterNavigation = true;
-    protected static ?string $navigationLabel = 'Monthly Planner';
-    protected static ?string $title = 'Monthly Planner';
+    protected static ?string $navigationLabel = 'Monthly Budget';
+    protected static ?string $title = 'Monthly Budget';
 
     public array $filters = [];
 
