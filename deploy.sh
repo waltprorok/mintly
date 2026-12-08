@@ -1,4 +1,6 @@
 #!/bin/bash
+
+set -e
 # php artisan down
 git pull origin master
 

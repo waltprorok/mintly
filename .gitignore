@@ -21,3 +21,6 @@ yarn-error.log
 /public/css/filament
 /public/js/filament
 /tests/Reports/Coverage
+/public/fonts/filament/
+/public/css/filament/
+/public/js/filament/
